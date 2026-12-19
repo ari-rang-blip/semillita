@@ -1,0 +1,15 @@
+{
+  "name": "Semillita de Hábitos",
+  "short_name": "Semillita",
+  "description": "Registra tus hábitos y haz crecer tu plantita de papel.",
+  "lang": "es",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fbf3e4",
+  "theme_color": "#fbf3e4",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
