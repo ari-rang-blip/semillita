@@ -759,3 +759,132 @@ body.modal-open { overflow: hidden; }
   20% { opacity: 1; transform: translate(-50%, -14px) scale(1.1); }
   100% { opacity: 0; transform: translate(-50%, -60px) scale(1); }
 }
+
+/* ==========================================================
+   v3: guardianes, multi-planta y hábitos nuevos
+   ========================================================== */
+
+/* ----- Selector de macetas ----- */
+.plant-switcher { display: flex; align-items: center; gap: 10px; padding: 12px 14px; }
+.pot-tabs { flex: 1; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+.pot-tabs::-webkit-scrollbar { display: none; }
+.pot {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--cream-2);
+  color: var(--ink-soft);
+  font: inherit;
+  font-weight: 700;
+  font-size: .85rem;
+  white-space: nowrap;
+  transition: background .2s, color .2s;
+}
+.pot svg { width: 18px; height: 18px; flex: none; }
+.pot[aria-selected="true"] { background: var(--sage-d); color: #fff8ea; }
+.pot:focus-visible { outline: 3px solid #f2b24a; outline-offset: 1px; }
+#adoptBtn { flex: none; white-space: nowrap; }
+
+/* ----- Acompañante en la escena ----- */
+.companion {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 46px;
+  height: 46px;
+  filter: drop-shadow(0 2px 2px rgba(91, 61, 46, .35));
+  animation: companion-bob 4.5s ease-in-out infinite;
+}
+@keyframes companion-bob {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-4px) rotate(2deg); }
+}
+
+/* ----- Nombre de la plantita ----- */
+.plant-name-row { margin: 2px 0 0; }
+.plant-name-input {
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: .9rem;
+  padding: 2px 4px;
+  border-radius: 8px;
+  max-width: 200px;
+}
+.plant-name-input:hover, .plant-name-input:focus-visible { background: var(--cream-2); outline: none; }
+.plant-name-input:focus-visible { outline: 2px solid #f2b24a; }
+
+/* ----- Hábitos por tiempo: botones rápidos ----- */
+.quick-row { grid-column: 1 / -1; display: flex; gap: 8px; }
+.qbtn {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  flex: 1;
+  min-height: 40px;
+  border-radius: 12px;
+  background: var(--cream-2);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  font-size: .85rem;
+  box-shadow: 0 2px 0 var(--cream-3), 0 6px 8px -6px rgba(91, 61, 46, .4);
+  transition: transform .12s;
+}
+.qbtn:active { transform: translateY(2px); }
+.qbtn:focus-visible { outline: 3px solid #f2b24a; outline-offset: 1px; }
+
+/* ----- Identidad (Perfil y Bienvenida) ----- */
+.identity-row { display: flex; align-items: center; gap: 14px; margin: 12px 0 14px; }
+.identity-avatar { width: 72px; height: 72px; flex: none; filter: drop-shadow(0 3px 3px rgba(91, 61, 46, .35)); }
+.identity-fields { flex: 1; display: grid; gap: 8px; min-width: 0; }
+.identity-fields input, .welcome-sheet input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--cream-2);
+  box-shadow: inset 0 2px 3px rgba(91, 61, 46, .25);
+  color: var(--ink);
+  font: inherit;
+  font-size: .95rem;
+}
+.field-label { margin: 10px 0 8px; font-size: .82rem; font-weight: 700; color: var(--ink-soft); }
+.avatar-grid, .color-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.color-grid { grid-template-columns: repeat(5, 1fr); }
+.avatar-opt, .color-opt {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 8px 4px;
+  border-radius: 16px;
+  background: var(--cream-2);
+  box-shadow: inset 0 1px 2px rgba(91, 61, 46, .18);
+  transition: background .2s, box-shadow .2s;
+}
+.avatar-opt svg { width: 42px; height: 42px; }
+.avatar-opt span, .color-opt span { font-size: .7rem; font-weight: 700; color: var(--ink-soft); }
+.avatar-opt[aria-pressed="true"], .color-opt[aria-pressed="true"] {
+  background: var(--cream);
+  box-shadow: 0 0 0 3px var(--terra), var(--shadow-1);
+}
+.avatar-opt:focus-visible, .color-opt:focus-visible { outline: 3px solid #f2b24a; outline-offset: 1px; }
+.color-swatch { width: 28px; height: 28px; border-radius: 50%; box-shadow: inset 0 2px 2px rgba(91, 61, 46, .3); }
+
+/* ----- Modal de bienvenida ----- */
+.welcome-sheet { max-width: min(100%, 480px); margin: 0 auto; }
+.welcome-sheet h2 { margin: 0 0 4px; font-size: 1.3rem; }
+.welcome-sheet .identity-avatar { display: block; margin: 10px auto; }
+.welcome-sheet .btn { width: 100%; margin-top: 16px; }

@@ -108,6 +108,142 @@
       <rect x="15" y="26" width="24" height="9" rx="4.5" fill="#a9d0e4"/>
       <path d="M54 33 q2 3 0 5 M58 30 q2 3 0 5" stroke="#7fb3cf" stroke-width="2" fill="none" stroke-linecap="round"/>
     </symbol>
+    <!-- Guardianas del invernadero: cada especie con su propia silueta y anatomía -->
+    <symbol id="guardian-escarabajo" viewBox="0 0 120 120">
+      <ellipse cx="60" cy="106" rx="32" ry="6" fill="#3b2a20" opacity=".15"/>
+      <!-- patitas -->
+      <path d="M26 58 L8 50 M24 72 L4 72 M26 86 L8 94" stroke="var(--gb,#b8643f)" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <path d="M94 58 L112 50 M96 72 L116 72 M94 86 L112 94" stroke="var(--gb,#b8643f)" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <!-- antenas -->
+      <path d="M50 24 C46 12 40 6 34 4 M70 24 C74 12 80 6 86 4" stroke="#3b2a20" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <circle cx="34" cy="4" r="3" fill="#3b2a20"/>
+      <circle cx="86" cy="4" r="3" fill="#3b2a20"/>
+      <!-- cabeza -->
+      <path d="M38 32 C38 20 47 14 60 14 C73 14 82 20 82 32 C82 40 73 44 60 44 C47 44 38 40 38 32Z" fill="var(--gb,#b8643f)"/>
+      <path d="M40 31 C40 21 48 16 60 16 C72 16 80 21 80 31 C80 38 72 42 60 42 C48 42 40 38 40 31Z" fill="var(--ga,#d98a68)"/>
+      <ellipse cx="50" cy="29" rx="6" ry="6.6" fill="#fbf3e4"/>
+      <ellipse cx="70" cy="29" rx="6" ry="6.6" fill="#fbf3e4"/>
+      <circle cx="51" cy="30.5" r="3" fill="#3b2a20"/>
+      <circle cx="71" cy="30.5" r="3" fill="#3b2a20"/>
+      <circle cx="49.8" cy="29.3" r=".9" fill="#fff8ea"/>
+      <circle cx="69.8" cy="29.3" r=".9" fill="#fff8ea"/>
+      <!-- caparazón (cuerpo ovalado y domado, con capas y costura central) -->
+      <path d="M16 56 C16 94 34 112 60 112 C86 112 104 94 104 56 C104 48 96 42 60 42 C24 42 16 48 16 56Z" fill="var(--gb,#b8643f)"/>
+      <path d="M20 57 C20 92 36 108 60 108 C84 108 100 92 100 57 C100 50 92 45 60 45 C28 45 20 50 20 57Z" fill="var(--ga,#d98a68)"/>
+      <path d="M60 46 V106" stroke="#3b2a20" stroke-width="1.6" opacity=".45"/>
+      <ellipse cx="38" cy="60" rx="7" ry="11" fill="#fff8ea" opacity=".3" transform="rotate(-12 38 60)"/>
+      <ellipse cx="82" cy="60" rx="7" ry="11" fill="#fff8ea" opacity=".3" transform="rotate(12 82 60)"/>
+      <path d="M48 36 Q60 41 72 36" stroke="#3b2a20" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="guardian-polilla" viewBox="0 0 120 120">
+      <ellipse cx="60" cy="106" rx="30" ry="6" fill="#3b2a20" opacity=".15"/>
+      <!-- alas traseras (detrás del cuerpo) -->
+      <path d="M58 46 C30 32 6 36 -2 56 C8 60 18 58 26 52 C18 66 16 82 26 92 C36 84 42 70 44 58 C48 68 48 80 58 88 C62 76 60 60 58 46Z" fill="var(--gb,#b8643f)"/>
+      <path d="M62 46 C90 32 114 36 122 56 C112 60 102 58 94 52 C102 66 104 82 94 92 C84 84 78 70 76 58 C72 68 72 80 62 88 C58 76 60 60 62 46Z" fill="var(--gb,#b8643f)"/>
+      <path d="M58 48 C34 36 14 40 7 56 C16 59 24 57 31 52 C24 64 23 77 31 86 C39 79 44 67 45 58 C48 66 49 76 57 83 C60 72 59 59 58 48Z" fill="var(--ga,#d98a68)"/>
+      <path d="M62 48 C86 36 106 40 113 56 C104 59 96 57 89 52 C96 64 97 77 89 86 C81 79 76 67 75 58 C72 66 71 76 63 83 C60 72 61 59 62 48Z" fill="var(--ga,#d98a68)"/>
+      <circle cx="18" cy="56" r="3.4" fill="var(--gb,#b8643f)" opacity=".8"/>
+      <circle cx="102" cy="56" r="3.4" fill="var(--gb,#b8643f)" opacity=".8"/>
+      <!-- antenas plumosas -->
+      <path d="M52 24 C48 14 42 8 36 6" stroke="#3b2a20" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M48 17 l-6 -2 M45 13 l-6 -1.5 M42 9.5 l-5.5 -1" stroke="#3b2a20" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M68 24 C72 14 78 8 84 6" stroke="#3b2a20" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M72 17 l6 -2 M75 13 l6 -1.5 M78 9.5 l5.5 -1" stroke="#3b2a20" stroke-width="1.3" stroke-linecap="round"/>
+      <!-- cuerpo fusiforme, segmentado -->
+      <path d="M60 20 C72 20 78 34 78 54 C78 80 72 100 60 108 C48 100 42 80 42 54 C42 34 48 20 60 20Z" fill="var(--gb,#b8643f)"/>
+      <path d="M60 23 C70 23 75 35 75 54 C75 78 70 96 60 104 C50 96 45 78 45 54 C45 35 50 23 60 23Z" fill="var(--ga,#d98a68)"/>
+      <path d="M48 62 Q60 66 72 62 M49 76 Q60 80 71 76 M51 90 Q60 93 69 90" stroke="#3b2a20" stroke-width="1.2" opacity=".4" fill="none"/>
+      <ellipse cx="52" cy="33" rx="5.6" ry="6.2" fill="#fbf3e4"/>
+      <ellipse cx="68" cy="33" rx="5.6" ry="6.2" fill="#fbf3e4"/>
+      <circle cx="53" cy="34.4" r="2.8" fill="#3b2a20"/>
+      <circle cx="69" cy="34.4" r="2.8" fill="#3b2a20"/>
+      <circle cx="51.9" cy="33.2" r=".8" fill="#fff8ea"/>
+      <circle cx="67.9" cy="33.2" r=".8" fill="#fff8ea"/>
+      <path d="M53 44 Q60 48 67 44" stroke="#3b2a20" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="guardian-musgo" viewBox="0 0 120 120">
+      <ellipse cx="60" cy="106" rx="34" ry="6" fill="#3b2a20" opacity=".15"/>
+      <!-- brote en la cabeza -->
+      <path d="M60 18 V8" stroke="#6f9272" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <path d="M60 10 C60 10 50 4 44 10 C52 15 58 13 60 10Z" fill="#7fa67f"/>
+      <path d="M60 10 C60 10 70 4 76 10 C68 15 62 13 60 10Z" fill="#9bb59a"/>
+      <!-- cuerpo: montículo esponjoso de musgo, contorno irregular por capas -->
+      <path d="M18 70 C14 54 24 40 38 36 C42 24 54 16 66 18 C80 20 88 32 86 44 C100 46 108 60 102 74 C108 86 100 100 84 102 C76 112 60 116 48 110 C36 114 22 108 18 96 C8 92 6 78 18 70Z" fill="var(--gb,#b8643f)"/>
+      <path d="M22 70 C19 56 28 44 40 40 C44 29 55 22 65 24 C77 26 84 36 82 46 C94 48 101 60 96 72 C101 82 94 94 80 96 C73 105 59 108 49 103 C38 107 26 101 22 91 C14 88 12 76 22 70Z" fill="var(--ga,#d98a68)"/>
+      <circle cx="34" cy="54" r="3" fill="#fff8ea" opacity=".55"/>
+      <circle cx="82" cy="58" r="2.6" fill="#fff8ea" opacity=".5"/>
+      <circle cx="60" cy="94" r="2.6" fill="#fff8ea" opacity=".45"/>
+      <circle cx="30" cy="80" r="2.2" fill="#fff8ea" opacity=".5"/>
+      <circle cx="90" cy="82" r="2.2" fill="#fff8ea" opacity=".45"/>
+      <ellipse cx="46" cy="66" rx="9" ry="9.6" fill="#fbf3e4"/>
+      <ellipse cx="74" cy="66" rx="9" ry="9.6" fill="#fbf3e4"/>
+      <circle cx="47.5" cy="68" r="4.4" fill="#3b2a20"/>
+      <circle cx="75.5" cy="68" r="4.4" fill="#3b2a20"/>
+      <circle cx="46" cy="66.5" r="1.3" fill="#fff8ea"/>
+      <circle cx="74" cy="66.5" r="1.3" fill="#fff8ea"/>
+      <path d="M52 84 Q60 89 68 84" stroke="#3b2a20" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="guardian-maceta" viewBox="0 0 120 120">
+      <ellipse cx="60" cy="108" rx="30" ry="5" fill="#3b2a20" opacity=".15"/>
+      <!-- brote y cuernitos en el borde -->
+      <path d="M60 22 V12" stroke="#7fa67f" stroke-width="3" stroke-linecap="round"/>
+      <path d="M60 14 C60 14 52 9 47 13 C53 17 58 16 60 14Z" fill="#9bb59a"/>
+      <path d="M38 22 L31 8 L46 17Z" fill="var(--gb,#b8643f)"/>
+      <path d="M82 22 L89 8 L74 17Z" fill="var(--gb,#b8643f)"/>
+      <!-- cuerpo: tiesto trapezoidal -->
+      <path d="M24 30 H96 L86 100 C85 106 80 110 73 110 H47 C40 110 35 106 34 100Z" fill="var(--gb,#b8643f)"/>
+      <path d="M27 32 H93 L84 98 C83 103 78 107 72 107 H48 C42 107 37 103 36 98Z" fill="var(--ga,#d98a68)"/>
+      <!-- orejitas redondas a los lados -->
+      <ellipse cx="18" cy="58" rx="8" ry="10" fill="var(--ga,#d98a68)"/>
+      <ellipse cx="102" cy="58" rx="8" ry="10" fill="var(--ga,#d98a68)"/>
+      <ellipse cx="18" cy="58" rx="4.4" ry="6" fill="#f4b9c1" opacity=".6"/>
+      <ellipse cx="102" cy="58" rx="4.4" ry="6" fill="#f4b9c1" opacity=".6"/>
+      <!-- banda del borde del tiesto -->
+      <rect x="20" y="24" width="80" height="14" rx="6" fill="var(--gb,#b8643f)"/>
+      <rect x="23" y="26" width="74" height="5" rx="2.5" fill="#fbf3e4" opacity=".55"/>
+      <!-- cara en la panza del tiesto -->
+      <ellipse cx="47" cy="62" rx="8.5" ry="9.4" fill="#fbf3e4"/>
+      <ellipse cx="73" cy="62" rx="8.5" ry="9.4" fill="#fbf3e4"/>
+      <circle cx="48.5" cy="64" r="4.2" fill="#3b2a20"/>
+      <circle cx="74.5" cy="64" r="4.2" fill="#3b2a20"/>
+      <circle cx="47" cy="62.5" r="1.2" fill="#fff8ea"/>
+      <circle cx="73" cy="62.5" r="1.2" fill="#fff8ea"/>
+      <path d="M53 82 Q60 87 67 82" stroke="#3b2a20" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- Semillas de especie (vista previa en la Tiendita) -->
+    <symbol id="seed-girasol" viewBox="0 0 60 60">
+      <circle cx="30" cy="30" r="14" fill="#e7b44a"/><circle cx="30" cy="30" r="7" fill="#c98a2c"/>
+      <ellipse cx="30" cy="9" rx="6" ry="11" fill="#f6d27a"/><ellipse cx="30" cy="51" rx="6" ry="11" fill="#f6d27a"/>
+      <ellipse cx="9" cy="30" rx="11" ry="6" fill="#f6d27a"/><ellipse cx="51" cy="30" rx="11" ry="6" fill="#f6d27a"/>
+      <ellipse cx="14" cy="14" rx="6" ry="11" fill="#f2c36b" transform="rotate(45 14 14)"/>
+      <ellipse cx="46" cy="14" rx="6" ry="11" fill="#f2c36b" transform="rotate(-45 46 14)"/>
+      <ellipse cx="14" cy="46" rx="6" ry="11" fill="#f2c36b" transform="rotate(-45 14 46)"/>
+      <ellipse cx="46" cy="46" rx="6" ry="11" fill="#f2c36b" transform="rotate(45 46 46)"/>
+    </symbol>
+    <symbol id="seed-tulipan" viewBox="0 0 60 60">
+      <path d="M30 10 C18 10 16 26 20 36 C23 43 37 43 40 36 C44 26 42 10 30 10Z" fill="#e0677a"/>
+      <path d="M30 13 C22 13 20 26 23 34 C25 39 35 39 37 34 C40 26 38 13 30 13Z" fill="#f0a898"/>
+      <path d="M30 40 V54" stroke="#7fa67f" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M22 48 Q26 44 31 46" stroke="#7fa67f" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="seed-suculenta" viewBox="0 0 60 60">
+      <ellipse cx="30" cy="34" rx="16" ry="13" fill="#7fa67f"/>
+      <ellipse cx="30" cy="20" rx="10" ry="9" fill="#9bb59a"/>
+      <ellipse cx="18" cy="30" rx="8" ry="7" fill="#9bb59a" transform="rotate(-25 18 30)"/>
+      <ellipse cx="42" cy="30" rx="8" ry="7" fill="#9bb59a" transform="rotate(25 42 30)"/>
+      <ellipse cx="30" cy="22" rx="5" ry="4.4" fill="#c5d6bf"/>
+    </symbol>
+    <symbol id="seed-lavanda" viewBox="0 0 60 60">
+      <path d="M30 50 V20" stroke="#7fa67f" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="30" cy="12" r="3.6" fill="#b6a1d6"/><circle cx="25" cy="17" r="3.4" fill="#cdbbe8"/><circle cx="35" cy="17" r="3.4" fill="#cdbbe8"/>
+      <circle cx="30" cy="21" r="3.6" fill="#b6a1d6"/><circle cx="24" cy="25" r="3.2" fill="#cdbbe8"/><circle cx="36" cy="25" r="3.2" fill="#cdbbe8"/>
+      <circle cx="30" cy="29" r="3.4" fill="#8f78b8"/>
+    </symbol>
+
     <symbol id="art-lluvia" viewBox="0 0 60 60">
       <path d="M13 36 A10 10 0 0 1 17 17 A13 13 0 0 1 42 19 A9 9 0 0 1 46 36Z" fill="#d7e6ee" transform="translate(0 2)"/>
       <path d="M13 36 A10 10 0 0 1 17 17 A13 13 0 0 1 42 19 A9 9 0 0 1 46 36Z" fill="#fff8ea"/>
@@ -225,10 +361,64 @@
       <span class="badge" id="todaySleep">Hoy: 0</span>
       <button class="btn lilac" data-habit="sleep">Registrar descanso</button>
     </article>
+
+    <article class="card habit">
+      <svg class="ico" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="25" r="22" fill="#d9b87c"/>
+        <circle cx="24" cy="23" r="21" fill="#f0dcae"/>
+        <rect x="14" y="14" width="20" height="24" rx="2.4" fill="#fbf3e4"/>
+        <rect x="14" y="14" width="20" height="5" rx="2.4" fill="#c8714f"/>
+        <path d="M18 24 H30 M18 29 H30 M18 34 H26" stroke="#9bb59a" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <div class="habit-text">
+        <h2>Estudiar</h2>
+        <p class="reward"><svg class="mini-ico" aria-hidden="true"><use href="#ico-coin"/></svg>1 moneda cada 15 min</p>
+      </div>
+      <span class="badge" id="todayStudy">Hoy: 0 min</span>
+      <div class="read-row">
+        <label class="sr-only" for="studyInput">Minutos estudiados</label>
+        <input id="studyInput" type="number" inputmode="numeric" min="1" max="1000" step="1" placeholder="Minutos estudiados" autocomplete="off">
+        <span class="preview" id="studyPreview">+0 monedas</span>
+      </div>
+      <p class="hint" id="studyHint"></p>
+      <button class="btn" data-habit="study">Registrar estudio</button>
+    </article>
+
+    <article class="card habit">
+      <svg class="ico" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="25" r="22" fill="#a9b8d9"/>
+        <circle cx="24" cy="23" r="21" fill="#d6ddf0"/>
+        <rect x="16" y="12" width="16" height="25" rx="4" fill="#5d93b1" transform="rotate(-18 24 24)"/>
+        <rect x="18" y="16" width="12" height="15" rx="1.4" fill="#cfe3ee" transform="rotate(-18 24 24)"/>
+        <path d="M11 11 L37 37" stroke="#b8643f" stroke-width="3" stroke-linecap="round"/>
+        <path d="M11 11 L37 37" stroke="#fbf3e4" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+      <div class="habit-text">
+        <h2>Tiempo sin teléfono</h2>
+        <p class="reward"><svg class="mini-ico" aria-hidden="true"><use href="#ico-coin"/></svg>1 moneda cada 20 min</p>
+      </div>
+      <span class="badge" id="todayNophone">Hoy: 0 min</span>
+      <div class="quick-row">
+        <button class="qbtn" type="button" data-quick="15">+15 min</button>
+        <button class="qbtn" type="button" data-quick="30">+30 min</button>
+      </div>
+      <div class="read-row">
+        <label class="sr-only" for="nophoneInput">Minutos sin teléfono</label>
+        <input id="nophoneInput" type="number" inputmode="numeric" min="1" max="1000" step="1" placeholder="Minutos sin teléfono" autocomplete="off">
+        <span class="preview" id="nophonePreview">+0 monedas</span>
+      </div>
+      <p class="hint" id="nophoneHint"></p>
+      <button class="btn lilac" data-habit="nophone">Registrar</button>
+    </article>
   </section>
 
   <!-- ===== PESTAÑA: INVERNADERO ===== -->
   <section class="view" id="view-garden" role="tabpanel" aria-labelledby="tab-garden" hidden>
+
+    <section class="card plant-switcher" aria-label="Tus plantitas">
+      <div class="pot-tabs" id="potTabs" role="tablist" aria-label="Macetas"></div>
+      <button class="btn ghost small" id="adoptBtn" type="button">Adoptar una plantita</button>
+    </section>
 
     <section class="card stage-card" aria-label="Tu plantita">
       <div class="stage-wrap" id="stageWrap">
@@ -335,9 +525,9 @@
         <g class="stage-g" id="g-flowers" filter="url(#shPlant)">
           <path d="M160 178 C135 176 115 166 108 148" stroke="#6f9272" stroke-width="5" stroke-linecap="round" fill="none"/>
           <path d="M162 160 C185 160 205 150 212 134" stroke="#6f9272" stroke-width="5" stroke-linecap="round" fill="none"/>
-          <g transform="translate(108 140) scale(.8)"><g class="bloom" style="--d:-1s"><use href="#flower" style="--p1:#cdbbe8;--p2:#e6dcf5"/></g></g>
-          <g transform="translate(212 128) scale(.85)"><g class="bloom" style="--d:-2.4s"><use href="#flower" style="--p1:#f9d9a0;--p2:#fcecc9"/></g></g>
-          <g transform="translate(160 102) scale(1.15)"><g class="bloom" style="--d:-.2s"><use href="#flower" style="--p1:#f4b9c1;--p2:#fbd9de"/></g></g>
+          <g transform="translate(108 140) scale(.8)"><g class="bloom" style="--d:-1s"><use id="floA" href="#flower" style="--p1:#cdbbe8;--p2:#e6dcf5"/></g></g>
+          <g transform="translate(212 128) scale(.85)"><g class="bloom" style="--d:-2.4s"><use id="floB" href="#flower" style="--p1:#f9d9a0;--p2:#fcecc9"/></g></g>
+          <g transform="translate(160 102) scale(1.15)"><g class="bloom" style="--d:-.2s"><use id="floHero" href="#flower" style="--p1:#f4b9c1;--p2:#fbd9de"/></g></g>
         </g>
       </svg>
 
@@ -437,11 +627,21 @@
       </svg>
         <div id="floaties" aria-hidden="true"></div>
         <div class="banner" id="banner" role="status" aria-live="polite"></div>
+
+        <svg class="companion" id="companionIcon" viewBox="0 0 120 120" aria-hidden="true">
+          <use id="companionUse" href="#guardian-musgo"/>
+        </svg>
       </div>
 
       <div class="stage-info">
         <div class="stage-head">
-          <p class="stage-name" id="stageName">Etapa 1: Semilla</p>
+          <div>
+            <p class="stage-name" id="stageName">Etapa 1: Semilla</p>
+            <p class="plant-name-row">
+              <label class="sr-only" for="plantNameInput">Nombre de la plantita</label>
+              <input id="plantNameInput" class="plant-name-input" type="text" maxlength="24" autocomplete="off">
+            </p>
+          </div>
           <div class="exp-chip" id="expChip"><b id="expTotal">0</b> EXP</div>
         </div>
         <div class="bar" id="bar" role="progressbar" aria-label="Progreso hacia la siguiente etapa" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -488,13 +688,32 @@
   <!-- ===== PESTAÑA: PERFIL ===== -->
   <section class="view" id="view-profile" role="tabpanel" aria-labelledby="tab-profile" hidden>
 
+    <section class="card identity-card" aria-label="Tu identidad">
+      <h2>Guardiana del invernadero</h2>
+      <div class="identity-row">
+        <svg class="identity-avatar" id="profileAvatar" viewBox="0 0 120 120" aria-hidden="true"><use id="profileAvatarUse" href="#guardian-musgo"/></svg>
+        <div class="identity-fields">
+          <label class="sr-only" for="profileName">Tu nombre</label>
+          <input id="profileName" type="text" maxlength="24" placeholder="Tu nombre" autocomplete="off">
+          <label class="sr-only" for="profileGarden">Nombre del invernadero</label>
+          <input id="profileGarden" type="text" maxlength="32" placeholder="Nombre del invernadero" autocomplete="off">
+        </div>
+      </div>
+      <p class="field-label">Especie</p>
+      <div class="avatar-grid" id="profileSpecies"></div>
+      <p class="field-label">Color de papel</p>
+      <div class="color-grid" id="profileColor"></div>
+      <button class="btn sage small" id="profileSave">Guardar</button>
+    </section>
+
     <section class="card" aria-label="Resumen">
       <h2>Resumen</h2>
       <dl class="stats">
-        <div><dt>EXP de la planta</dt><dd id="stExp">0</dd></div>
+        <div><dt>EXP de la plantita activa</dt><dd id="stExp">0</dd></div>
         <div><dt>Etapa</dt><dd id="stStage">Semilla</dd></div>
         <div><dt>Monedas</dt><dd id="stCoins">0</dd></div>
         <div><dt>Gotas</dt><dd id="stDrops">0</dd></div>
+        <div><dt>Plantitas</dt><dd id="stPlants">1/4</dd></div>
         <div><dt>Decoraciones</dt><dd id="stDecos">0/4</dd></div>
         <div><dt>Racha de hábitos</dt><dd id="stStreak">0 días</dd></div>
       </dl>
@@ -546,12 +765,39 @@
       </div>
       <button class="btn ghost small" id="shopClose" data-close>Cerrar</button>
     </header>
-    <div class="seg" role="tablist" aria-label="Tipo de producto">
+    <div class="seg seg-3" role="tablist" aria-label="Tipo de producto">
       <button role="tab" data-shoptab="water" aria-selected="true">Agua</button>
+      <button role="tab" data-shoptab="seeds" aria-selected="false">Semillas</button>
       <button role="tab" data-shoptab="decor" aria-selected="false">Decoraciones</button>
     </div>
     <div class="shop-grid" id="shopWater"></div>
+    <div class="shop-grid" id="shopSeeds" hidden></div>
     <div class="shop-grid" id="shopDecor" hidden></div>
+  </section>
+</div>
+
+<!-- Bienvenida inicial -->
+<div class="modal" id="welcome" hidden>
+  <div class="modal-backdrop"></div>
+  <section class="sheet welcome-sheet" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <h2 id="welcomeTitle">¡Bienvenida a tu invernadero!</h2>
+    <p class="muted">Cuéntanos quién lo cuida antes de empezar.</p>
+
+    <svg class="identity-avatar" id="welcomeAvatar" viewBox="0 0 120 120" aria-hidden="true"><use id="welcomeAvatarUse" href="#guardian-musgo"/></svg>
+
+    <label class="field-label" for="welcomeName">Tu nombre o apodo</label>
+    <input id="welcomeName" type="text" maxlength="24" placeholder="¿Cómo te llamas?" autocomplete="off">
+
+    <label class="field-label" for="welcomeGarden">Nombre de tu invernadero</label>
+    <input id="welcomeGarden" type="text" maxlength="32" placeholder="Invernadero de..." autocomplete="off">
+
+    <p class="field-label">Elige a tu guardiana</p>
+    <div class="avatar-grid" id="welcomeSpecies"></div>
+
+    <p class="field-label">Elige un color de papel</p>
+    <div class="color-grid" id="welcomeColor"></div>
+
+    <button class="btn sage" id="welcomeStart">Empezar a cultivar</button>
   </section>
 </div>
 
