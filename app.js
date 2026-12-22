@@ -1,4 +1,4 @@
-/* ===== Semillita de Hábitos v3.1 — guardianas, invernadero y multi-planta ===== */
+/* ===== Semillita de Hábitos v3.1.1 — guardianas, invernadero y multi-planta ===== */
 (() => {
   'use strict';
 
@@ -64,8 +64,8 @@
   const GUARDIANS = {
     escarabajo: { label: 'Escarabajo',           sym: 'guardian-escarabajo' },
     polilla:    { label: 'Polilla',              sym: 'guardian-polilla' },
-    musgo:      { label: 'Espíritu de musgo',    sym: 'guardian-musgo' },
-    maceta:     { label: 'Monstruito de maceta', sym: 'guardian-maceta' }
+    musgo:      { label: 'Hada',     sym: 'guardian-musgo' },
+    maceta:     { label: 'Monstruo', sym: 'guardian-maceta' }
   };
   const PAPER_COLORS = {
     terracota: { label: 'Terracota', a: '#d98a68', b: '#b8643f' },
@@ -1263,6 +1263,15 @@
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('sw.js').catch(() => {});
+      // Si un Service Worker más nuevo toma el control (por ejemplo, tras instalar
+      // esta actualización), recargamos una sola vez para que el teléfono muestre
+      // siempre los archivos más recientes y no se quede con una versión en caché.
+      let reloaded = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (reloaded) return;
+        reloaded = true;
+        location.reload();
+      });
     });
   }
 })();
