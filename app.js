@@ -1,4 +1,4 @@
-/* ===== Semillita de Hábitos v3.1.1 — guardianas, invernadero y multi-planta ===== */
+/* ===== Semillita de Hábitos v4.0 — guardianas, invernadero, estante y calendario de racha ===== */
 (() => {
   'use strict';
 
@@ -139,10 +139,10 @@
       }
       const starterId = 'p1';
       return {
-        version: 3, profile: null,
+        version: 3, profile: null, starterId,
         plantsMeta: { [starterId]: { name: 'Mi primera plantita', species: 'clasica' } },
         plantOrder: [starterId], activePlantId: starterId,
-        baseExp: { [starterId]: legacyExp }, placed: [], log: outLog
+        baseExp: { [starterId]: legacyExp }, placed: [], shelf: [], log: outLog
       };
     }
 
@@ -167,6 +167,7 @@
     let coins = 0, drops = 0, freeAdoptsUsed = 0;
     let pagesTotal = 0, studyTotal = 0, nophoneTotal = 0;
     const owned = new Set();
+    const shelf = [];
     const outLog = [];
 
     for (const it of list) {
@@ -212,7 +213,7 @@
       } else if (t === 'adopt') {
         if (plantOrder.length >= MAX_PLANTS) continue;
         if (typeof it.species !== 'string' || !has(SPECIES_SHOP, it.species)) continue;
-        const floraciones = plantOrder.filter((id) => stageFor(runningExp[id] || 0).n === 4).length;
+        const floraciones = [...plantOrder, ...shelf].filter((id) => stageFor(runningExp[id] || 0).n === 4).length;
         const free = (floraciones - freeAdoptsUsed) > 0;
         const cost = free ? 0 : ADOPT_COST;
         if (cost > 0 && coins < cost) continue;
@@ -224,6 +225,15 @@
         plantOrder.push(pid);
         baseExp[pid] = 0;
         runningExp[pid] = 0;
+      } else if (t === 'shelve') {
+        const pid = typeof it.plantId === 'string' ? it.plantId : '';
+        if (!pid || !plantsMeta[pid] || shelf.includes(pid) || !plantOrder.includes(pid)) continue;
+        if (plantOrder.length <= 1) continue;
+        if (stageFor(runningExp[pid] || 0).n !== 4) continue;
+        const name = (typeof it.name === 'string' && it.name.trim()) ? it.name.trim().slice(0, 24) : plantsMeta[pid].name;
+        e.plantId = pid; e.name = name;
+        plantOrder.splice(plantOrder.indexOf(pid), 1);
+        shelf.push(pid);
       } else {
         continue;
       }
@@ -231,12 +241,12 @@
       outLog.push(e);
     }
 
-    const activePlantId = (typeof raw.activePlantId === 'string' && plantsMeta[raw.activePlantId])
+    const activePlantId = (typeof raw.activePlantId === 'string' && plantsMeta[raw.activePlantId] && plantOrder.includes(raw.activePlantId))
       ? raw.activePlantId : plantOrder[plantOrder.length - 1];
     const placedRaw = Array.isArray(raw.placed) ? raw.placed : [...owned];
     const placed = [...new Set(placedRaw.filter((id) => typeof id === 'string' && owned.has(id)))];
 
-    return { version: 3, profile: cleanProfile(raw.profile), plantsMeta, plantOrder, activePlantId, baseExp, placed, log: outLog };
+    return { version: 3, profile: cleanProfile(raw.profile), starterId, plantsMeta, plantOrder, activePlantId, baseExp, placed, shelf, log: outLog };
   }
 
   function parseStored(key) {
@@ -256,9 +266,9 @@
     if (s) { migratedFrom = 'v1'; return s; }
     const id = 'p1';
     return {
-      version: 3, profile: null,
+      version: 3, profile: null, starterId: id,
       plantsMeta: { [id]: { name: 'Mi primera plantita', species: 'clasica' } },
-      plantOrder: [id], activePlantId: id, baseExp: { [id]: 0 }, placed: [], log: []
+      plantOrder: [id], activePlantId: id, baseExp: { [id]: 0 }, placed: [], shelf: [], log: []
     };
   }
 
@@ -288,7 +298,7 @@
   const canUndo = () => { const e = lastEntry(); return !!e && !e.legacy; };
 
   function adoptAvailability() {
-    const floraciones = state.plantOrder.filter((id) => stageFor(plantExp(id)).n === 4).length;
+    const floraciones = [...state.plantOrder, ...state.shelf].filter((id) => stageFor(plantExp(id)).n === 4).length;
     const freeUsed = state.log.filter((e) => e.type === 'adopt' && e.free).length;
     return { free: Math.max(0, floraciones - freeUsed), atMax: state.plantOrder.length >= MAX_PLANTS };
   }
@@ -302,7 +312,8 @@
     fx: $('fx'), ambient: $('ambient'),
     gSeed: $('g-seed'), gSprout: $('g-sprout'), gPlant: $('g-plant'), gFlowers: $('g-flowers'),
     floA: $('floA'), floB: $('floB'), floHero: $('floHero'),
-    potTabs: $('potTabs'), adoptBtn: $('adoptBtn'), plantNameInput: $('plantNameInput'),
+    potTabs: $('potTabs'), adoptBtn: $('adoptBtn'), plantNameInput: $('plantNameInput'), shelveBtn: $('shelveBtn'),
+    invMacetas: $('invMacetas'), invEstante: $('invEstante'), shelfGrid: $('shelfGrid'),
     companionUse: $('companionUse'),
     todaySummary: $('todaySummary'), lastTag: $('lastTag'), lastText: $('lastText'), lastMeta: $('lastMeta'), repeatBtn: $('repeatBtn'),
     todayGym: $('todayGym'), todayPages: $('todayPages'), todayWater: $('todayWater'), todaySleep: $('todaySleep'),
@@ -312,7 +323,9 @@
     nophoneInput: $('nophoneInput'), nophonePreview: $('nophonePreview'), nophoneHint: $('nophoneHint'),
     dropsCount: $('dropsCount'), amountChips: $('amountChips'), waterBtn: $('waterBtn'), decoToggles: $('decoToggles'),
     stExp: $('stExp'), stStage: $('stStage'), stCoins: $('stCoins'), stDrops: $('stDrops'), stPlants: $('stPlants'),
-    stDecos: $('stDecos'), stStreak: $('stStreak'), legacyNote: $('legacyNote'),
+    stShelf: $('stShelf'), stDecos: $('stDecos'), stStreak: $('stStreak'), legacyNote: $('legacyNote'),
+    calPrev: $('calPrev'), calNext: $('calNext'), calMonthLabel: $('calMonthLabel'), calGrid: $('calGrid'),
+    calMonthActive: $('calMonthActive'), calStreak: $('calStreak'), calBest: $('calBest'),
     logList: $('logList'), undoBtn: $('undoBtn'),
     exportBtn: $('exportBtn'), importBtn: $('importBtn'), importFile: $('importFile'),
     shop: $('shop'), shopCoins: $('shopCoins'), shopWater: $('shopWater'), shopSeeds: $('shopSeeds'), shopDecor: $('shopDecor'), shopClose: $('shopClose'),
@@ -324,9 +337,10 @@
   };
 
   const ui = {
-    tab: 'habits', amount: '10', shopTab: 'water', shopOpen: false, busy: false,
+    tab: 'habits', amount: '10', shopTab: 'water', shopOpen: false, busy: false, invTab: 'macetas',
     welcome: { species: 'musgo', color: 'salvia' },
-    profileEdit: { species: 'musgo', color: 'salvia' }
+    profileEdit: { species: 'musgo', color: 'salvia' },
+    cal: { y: new Date().getFullYear(), m: new Date().getMonth() }
   };
 
   /* ---------- Textos ---------- */
@@ -338,6 +352,7 @@
       case 'pack': return `Compraste ${PACKS[e.pack].name}`;
       case 'deco': return `Compraste ${DECOS[e.deco].name}`;
       case 'adopt': return `Adoptaste a ${e.name}`;
+      case 'shelve': return `Moviste a ${e.name} al estante`;
       case 'irrigate': return `Regaste con ${e.amount} ${plural(e.amount, 'gota', 'gotas')}`;
       default: return HABITS[e.type].label;
     }
@@ -349,6 +364,7 @@
     if (e.type === 'pack') parts.push(`+${e.drops} gotas`);
     if (e.type === 'irrigate') parts.push(`+${e.exp} EXP`);
     if (e.type === 'adopt' && e.free) parts.push('gratis');
+    if (e.type === 'shelve') parts.push('maceta liberada');
     return parts.join(' · ') || '+0 mon.';
   }
   const timeLabel = (ts) => new Date(ts).toLocaleString('es', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
@@ -456,6 +472,9 @@
     el.gSprout.classList.toggle('on', stage.n === 2);
     el.gPlant.classList.toggle('on', stage.n >= 3);
     el.gFlowers.classList.toggle('on', stage.n === 4);
+
+    el.shelveBtn.hidden = stage.n !== 4;
+    el.shelveBtn.disabled = stage.n === 4 && state.plantOrder.length <= 1;
   }
 
   function renderPotTabs() {
@@ -476,6 +495,90 @@
     const { free, atMax } = adoptAvailability();
     el.adoptBtn.disabled = atMax;
     el.adoptBtn.textContent = atMax ? 'Invernadero lleno (4/4)' : free > 0 ? 'Adoptar una plantita (¡gratis!)' : `Adoptar una plantita (${ADOPT_COST})`;
+  }
+
+  function setInvTab(name) {
+    ui.invTab = name;
+    document.querySelectorAll('[data-invtab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.invtab === name)));
+    el.invMacetas.hidden = name !== 'macetas';
+    el.invEstante.hidden = name !== 'estante';
+    if (name === 'estante') renderShelf();
+  }
+
+  function renderShelf() {
+    el.shelfGrid.textContent = '';
+    if (!state.shelf.length) {
+      const p = document.createElement('p');
+      p.className = 'shelf-empty';
+      p.textContent = 'Aún no hay plantitas en el estante. Cuando una llegue a Floración, podrás mudarla aquí.';
+      el.shelfGrid.appendChild(p);
+      return;
+    }
+    state.shelf.forEach((id, i) => {
+      const meta = state.plantsMeta[id];
+      const item = document.createElement('div');
+      item.className = 'shelf-item';
+      item.tabIndex = 0;
+      item.setAttribute('role', 'button');
+      item.setAttribute('aria-label', `Ver detalle de ${meta.name}`);
+      item.dataset.shelfId = id;
+
+      const svg = document.createElementNS(SVG_NS, 'svg');
+      svg.setAttribute('class', 'shelf-item-art'); svg.setAttribute('viewBox', '0 0 60 60'); svg.setAttribute('aria-hidden', 'true');
+      const use = document.createElementNS(SVG_NS, 'use'); use.setAttribute('href', '#' + speciesIcon(meta.species));
+      svg.appendChild(use);
+
+      const plank = document.createElement('div'); plank.className = 'shelf-plank';
+      const name = document.createElement('span'); name.className = 'shelf-name'; name.textContent = meta.name;
+
+      const arrows = document.createElement('div'); arrows.className = 'shelf-arrows';
+      const left = document.createElement('button');
+      left.type = 'button'; left.className = 'shelf-arrow'; left.textContent = '◀';
+      left.dataset.shelfMove = 'left'; left.dataset.shelfId = id; left.disabled = i === 0;
+      left.setAttribute('aria-label', `Mover ${meta.name} a la izquierda`);
+      const right = document.createElement('button');
+      right.type = 'button'; right.className = 'shelf-arrow'; right.textContent = '▶';
+      right.dataset.shelfMove = 'right'; right.dataset.shelfId = id; right.disabled = i === state.shelf.length - 1;
+      right.setAttribute('aria-label', `Mover ${meta.name} a la derecha`);
+      arrows.append(left, right);
+
+      item.append(svg, plank, name, arrows);
+      el.shelfGrid.appendChild(item);
+    });
+  }
+
+  function shelfInspect(id) {
+    const meta = state.plantsMeta[id];
+    if (!meta) return;
+    const entry = state.log.find((e) => e.type === 'shelve' && e.plantId === id);
+    const speciesName = SPECIES_SHOP[meta.species] ? SPECIES_SHOP[meta.species].name : 'Clásica';
+    const when = entry ? timeLabel(entry.ts) : '';
+    toast(`${meta.name} · ${speciesName}${when ? ' · en el estante desde ' + when : ''}`);
+  }
+
+  function moveShelfItem(id, dir) {
+    const i = state.shelf.indexOf(id);
+    if (i < 0) return;
+    const j = dir === 'left' ? i - 1 : i + 1;
+    if (j < 0 || j >= state.shelf.length) return;
+    [state.shelf[i], state.shelf[j]] = [state.shelf[j], state.shelf[i]];
+    saveState();
+    renderShelf();
+  }
+
+  function shelveActivePlant() {
+    const pid = state.activePlantId;
+    if (state.plantOrder.length <= 1) { toast('Necesitas al menos una plantita activa en tus macetas.'); return; }
+    if (stageFor(plantExp(pid)).n !== 4) return;
+    const name = state.plantsMeta[pid].name;
+    const ts = Date.now();
+    state.log.push({ id: uid(), type: 'shelve', day: dayKey(ts), ts, plantId: pid, name, coins: 0, drops: 0, exp: 0 });
+    state.plantOrder = state.plantOrder.filter((x) => x !== pid);
+    state.shelf.push(pid);
+    state.activePlantId = state.plantOrder[state.plantOrder.length - 1];
+    saveState();
+    render();
+    toast(`${name} se mudó al estante. Ya puedes adoptar otra plantita en su lugar.`);
   }
 
   function amountToUse() {
@@ -557,13 +660,67 @@
     updateAccumPreview('nophone', el.nophoneInput, el.nophonePreview, el.nophoneHint);
   }
 
+  function activeDaySet() {
+    return new Set(state.log.filter((e) => has(HABITS, e.type)).map((e) => e.day));
+  }
+
+  function bestStreakOf(daysSet) {
+    if (!daysSet.size) return 0;
+    const arr = [...daysSet].sort();
+    let best = 1, run = 1;
+    for (let i = 1; i < arr.length; i++) {
+      const prev = new Date(arr[i - 1] + 'T00:00:00');
+      const cur = new Date(arr[i] + 'T00:00:00');
+      const diff = Math.round((cur - prev) / 86400000);
+      run = diff === 1 ? run + 1 : 1;
+      if (run > best) best = run;
+    }
+    return best;
+  }
+
   function streakInfo() {
-    const days = new Set(state.log.filter((e) => has(HABITS, e.type)).map((e) => e.day));
+    const daysSet = activeDaySet();
     let streak = 0;
     let d = dayKey();
-    if (!days.has(d)) d = prevDay(d);
-    while (days.has(d)) { streak++; d = prevDay(d); }
-    return { days: days.size, streak };
+    if (!daysSet.has(d)) d = prevDay(d);
+    while (daysSet.has(d)) { streak++; d = prevDay(d); }
+    return { days: daysSet.size, streak, best: bestStreakOf(daysSet), daysSet };
+  }
+
+  const MONTH_NAMES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  const daysInMonth = (y, m) => new Date(y, m + 1, 0).getDate();
+  const mondayIndex = (jsDay) => (jsDay + 6) % 7;
+
+  function renderCalendar() {
+    const { daysSet, streak, best } = streakInfo();
+    const { y, m } = ui.cal;
+    el.calMonthLabel.textContent = `${MONTH_NAMES[m][0].toUpperCase()}${MONTH_NAMES[m].slice(1)} ${y}`;
+
+    const todayKey = dayKey();
+    const now = new Date();
+    el.calNext.disabled = y === now.getFullYear() && m === now.getMonth();
+
+    el.calGrid.textContent = '';
+    const lead = mondayIndex(new Date(y, m, 1).getDay());
+    for (let i = 0; i < lead; i++) {
+      const span = document.createElement('span');
+      span.className = 'cal-day empty';
+      el.calGrid.appendChild(span);
+    }
+    let monthActive = 0;
+    const total = daysInMonth(y, m);
+    for (let day = 1; day <= total; day++) {
+      const key = `${y}-${String(m + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+      const active = daysSet.has(key);
+      if (active) monthActive++;
+      const span = document.createElement('span');
+      span.className = 'cal-day' + (active ? ' active' : '') + (key === todayKey ? ' today' : '');
+      span.textContent = String(day);
+      el.calGrid.appendChild(span);
+    }
+    el.calMonthActive.textContent = monthActive;
+    el.calStreak.textContent = `${streak} ${plural(streak, 'día', 'días')}`;
+    el.calBest.textContent = `${best} ${plural(best, 'día', 'días')}`;
   }
 
   function renderProfile() {
@@ -575,11 +732,12 @@
     el.stCoins.textContent = T.coins;
     el.stDrops.textContent = T.drops;
     el.stPlants.textContent = `${state.plantOrder.length}/${MAX_PLANTS}`;
+    el.stShelf.textContent = state.shelf.length;
     el.stDecos.textContent = `${ownedSet().size}/${Object.keys(DECOS).length}`;
     const { streak } = streakInfo();
     el.stStreak.textContent = `${streak} ${plural(streak, 'día', 'días')}`;
 
-    const starterId = state.plantOrder[0];
+    const starterId = state.starterId;
     const starterBase = state.baseExp[starterId] || 0;
     if (starterBase > 0) {
       el.legacyNote.hidden = false;
@@ -632,6 +790,8 @@
     renderDecor();
     renderHabits();
     renderProfile();
+    renderCalendar();
+    if (ui.invTab === 'estante') renderShelf();
     if (ui.shopOpen) renderShopAll();
   }
 
@@ -1111,6 +1271,10 @@
       delete state.baseExp[removed.plantId];
       state.plantOrder = state.plantOrder.filter((id) => id !== removed.plantId);
       if (state.activePlantId === removed.plantId) state.activePlantId = state.plantOrder[state.plantOrder.length - 1];
+    } else if (removed.type === 'shelve') {
+      state.shelf = state.shelf.filter((id) => id !== removed.plantId);
+      state.plantOrder.push(removed.plantId);
+      state.activePlantId = removed.plantId;
     }
     const owned = ownedSet();
     state.placed = state.placed.filter((id) => owned.has(id));
@@ -1126,15 +1290,17 @@
     const payload = {
       app: 'semillita_habitos',
       storageKey: KEY_V3,
-      version: 3,
+      version: 4,
       exportedAt: new Date().toISOString(),
-      summary: { coins: T.coins, drops: T.drops, plants: state.plantOrder.length },
+      summary: { coins: T.coins, drops: T.drops, plants: state.plantOrder.length, shelved: state.shelf.length },
       profile: state.profile,
+      starterId: state.starterId,
       plantsMeta: state.plantsMeta,
       plantOrder: state.plantOrder,
       activePlantId: state.activePlantId,
       baseExp: state.baseExp,
       placed: state.placed,
+      shelf: state.shelf,
       log: state.log
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
@@ -1161,8 +1327,8 @@
       const cur = totals();
       const inc = totalsOf(parsed);
       const ok = window.confirm(
-        `Se reemplazarán tus datos actuales (${state.log.length} registros, ${cur.coins} monedas, ${cur.drops} gotas, ${state.plantOrder.length} plantitas) ` +
-        `por los del respaldo (${parsed.log.length} registros, ${inc.coins} monedas, ${inc.drops} gotas, ${parsed.plantOrder.length} plantitas).` +
+        `Se reemplazarán tus datos actuales (${state.log.length} registros, ${cur.coins} monedas, ${cur.drops} gotas, ${state.plantOrder.length} plantitas activas, ${state.shelf.length} en el estante) ` +
+        `por los del respaldo (${parsed.log.length} registros, ${inc.coins} monedas, ${inc.drops} gotas, ${parsed.plantOrder.length} plantitas activas, ${parsed.shelf.length} en el estante).` +
         (oldVersion < 3 ? '\n\nEs un respaldo de una versión anterior: se convertirá automáticamente.' : '') +
         '\n\n¿Continuar?'
       );
@@ -1215,6 +1381,30 @@
   });
   el.plantNameInput.addEventListener('change', renameActivePlant);
   el.plantNameInput.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') el.plantNameInput.blur(); });
+  el.shelveBtn.addEventListener('click', shelveActivePlant);
+
+  document.querySelectorAll('[data-invtab]').forEach((b) => b.addEventListener('click', () => setInvTab(b.dataset.invtab)));
+  el.shelfGrid.addEventListener('click', (ev) => {
+    const arrow = ev.target.closest('[data-shelf-move]');
+    if (arrow) { moveShelfItem(arrow.dataset.shelfId, arrow.dataset.shelfMove); return; }
+    const item = ev.target.closest('.shelf-item');
+    if (item) shelfInspect(item.dataset.shelfId);
+  });
+  el.shelfGrid.addEventListener('keydown', (ev) => {
+    if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.classList.contains('shelf-item')) {
+      ev.preventDefault();
+      shelfInspect(ev.target.dataset.shelfId);
+    }
+  });
+  el.calPrev.addEventListener('click', () => {
+    ui.cal.m--; if (ui.cal.m < 0) { ui.cal.m = 11; ui.cal.y--; }
+    renderCalendar();
+  });
+  el.calNext.addEventListener('click', () => {
+    if (el.calNext.disabled) return;
+    ui.cal.m++; if (ui.cal.m > 11) { ui.cal.m = 0; ui.cal.y++; }
+    renderCalendar();
+  });
 
   el.decoToggles.addEventListener('click', (ev) => {
     const sw = ev.target.closest('.switch');

@@ -428,6 +428,12 @@
   <!-- ===== PESTAÑA: INVERNADERO ===== -->
   <section class="view" id="view-garden" role="tabpanel" aria-labelledby="tab-garden" hidden>
 
+    <div class="seg inv-seg" role="tablist" aria-label="Vista del invernadero">
+      <button role="tab" data-invtab="macetas" aria-selected="true">Macetas</button>
+      <button role="tab" data-invtab="estante" aria-selected="false">Estante</button>
+    </div>
+
+    <div id="invMacetas">
     <section class="card plant-switcher" aria-label="Tus plantitas">
       <div class="pot-tabs" id="potTabs" role="tablist" aria-label="Macetas"></div>
       <button class="btn ghost small" id="adoptBtn" type="button">Adoptar una plantita</button>
@@ -667,6 +673,7 @@
           <li data-n="3"><span class="dot">3</span><span class="lbl">Con hojas<small>250 EXP</small></span></li>
           <li data-n="4"><span class="dot">4</span><span class="lbl">Floración<small>500 EXP</small></span></li>
         </ol>
+        <button class="btn sage small shelve-btn" id="shelveBtn" type="button" hidden>Mover al estante</button>
       </div>
     </section>
 
@@ -696,6 +703,15 @@
       </div>
       <ul class="deco-list" id="decoToggles"></ul>
     </section>
+    </div>
+
+    <div id="invEstante" hidden>
+      <section class="card shelf-card" aria-label="Estante de plantitas florecidas">
+        <h2>Estante</h2>
+        <p class="muted">Las plantitas que llegan a Floración pueden mudarse aquí para liberar su maceta. Toca una para ver su detalle, o usa las flechas para acomodarla.</p>
+        <div class="shelf-grid" id="shelfGrid"></div>
+      </section>
+    </div>
   </section>
 
   <!-- ===== PESTAÑA: PERFIL ===== -->
@@ -726,11 +742,32 @@
         <div><dt>Etapa</dt><dd id="stStage">Semilla</dd></div>
         <div><dt>Monedas</dt><dd id="stCoins">0</dd></div>
         <div><dt>Gotas</dt><dd id="stDrops">0</dd></div>
-        <div><dt>Plantitas</dt><dd id="stPlants">1/4</dd></div>
+        <div><dt>Plantitas activas</dt><dd id="stPlants">1/4</dd></div>
+        <div><dt>En el estante</dt><dd id="stShelf">0</dd></div>
         <div><dt>Decoraciones</dt><dd id="stDecos">0/4</dd></div>
         <div><dt>Racha de hábitos</dt><dd id="stStreak">0 días</dd></div>
       </dl>
       <p class="muted small-note" id="legacyNote" hidden></p>
+    </section>
+
+    <section class="card cal-card" aria-label="Calendario de racha">
+      <div class="cal-head">
+        <h2>Racha</h2>
+        <div class="cal-nav">
+          <button class="cal-arrow" id="calPrev" type="button" aria-label="Mes anterior">‹</button>
+          <span class="cal-month" id="calMonthLabel">Diciembre 2026</span>
+          <button class="cal-arrow" id="calNext" type="button" aria-label="Mes siguiente">›</button>
+        </div>
+      </div>
+      <div class="cal-weekdays">
+        <span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+      <dl class="cal-stats">
+        <div><dt>Días activos del mes</dt><dd id="calMonthActive">0</dd></div>
+        <div><dt>Racha actual</dt><dd id="calStreak">0 días</dd></div>
+        <div><dt>Mejor racha</dt><dd id="calBest">0 días</dd></div>
+      </dl>
     </section>
 
     <section class="card log-card" aria-label="Historial">
