@@ -1,4 +1,4 @@
-/* ===== Semillita de Hábitos v4.0 — guardianas, invernadero, estante y calendario de racha ===== */
+/* ===== Semillita de Hábitos v4.0.1 — hotfix: calendario y recarga del Service Worker ===== */
 (() => {
   'use strict';
 
@@ -692,35 +692,46 @@
   const mondayIndex = (jsDay) => (jsDay + 6) % 7;
 
   function renderCalendar() {
-    const { daysSet, streak, best } = streakInfo();
-    const { y, m } = ui.cal;
-    el.calMonthLabel.textContent = `${MONTH_NAMES[m][0].toUpperCase()}${MONTH_NAMES[m].slice(1)} ${y}`;
+    try {
+      const { daysSet, streak, best } = streakInfo();
+      const { y, m } = ui.cal;
+      el.calMonthLabel.textContent = `${MONTH_NAMES[m][0].toUpperCase()}${MONTH_NAMES[m].slice(1)} ${y}`;
 
-    const todayKey = dayKey();
-    const now = new Date();
-    el.calNext.disabled = y === now.getFullYear() && m === now.getMonth();
+      const todayKey = dayKey();
+      const now = new Date();
+      el.calNext.disabled = y === now.getFullYear() && m === now.getMonth();
 
-    el.calGrid.textContent = '';
-    const lead = mondayIndex(new Date(y, m, 1).getDay());
-    for (let i = 0; i < lead; i++) {
-      const span = document.createElement('span');
-      span.className = 'cal-day empty';
-      el.calGrid.appendChild(span);
+      el.calGrid.textContent = '';
+      const lead = mondayIndex(new Date(y, m, 1).getDay());
+      for (let i = 0; i < lead; i++) {
+        const span = document.createElement('span');
+        span.className = 'cal-day empty';
+        el.calGrid.appendChild(span);
+      }
+      let monthActive = 0;
+      const total = daysInMonth(y, m);
+      for (let day = 1; day <= total; day++) {
+        const key = `${y}-${String(m + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const active = daysSet.has(key);
+        if (active) monthActive++;
+        const span = document.createElement('span');
+        span.className = 'cal-day' + (active ? ' active' : '') + (key === todayKey ? ' today' : '');
+        span.textContent = String(day);
+        el.calGrid.appendChild(span);
+      }
+      el.calMonthActive.textContent = monthActive;
+      el.calStreak.textContent = `${streak} ${plural(streak, 'día', 'días')}`;
+      el.calBest.textContent = `${best} ${plural(best, 'día', 'días')}`;
+    } catch (err) {
+      // No dejamos el calendario a medio pintar: si algo falla, lo decimos
+      // claramente en vez de mostrar números sueltos o estadísticas congeladas.
+      console.error('renderCalendar:', err);
+      el.calGrid.textContent = '';
+      const msg = document.createElement('p');
+      msg.className = 'shelf-empty';
+      msg.textContent = 'No se pudo dibujar el calendario en este dispositivo.';
+      el.calGrid.appendChild(msg);
     }
-    let monthActive = 0;
-    const total = daysInMonth(y, m);
-    for (let day = 1; day <= total; day++) {
-      const key = `${y}-${String(m + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-      const active = daysSet.has(key);
-      if (active) monthActive++;
-      const span = document.createElement('span');
-      span.className = 'cal-day' + (active ? ' active' : '') + (key === todayKey ? ' today' : '');
-      span.textContent = String(day);
-      el.calGrid.appendChild(span);
-    }
-    el.calMonthActive.textContent = monthActive;
-    el.calStreak.textContent = `${streak} ${plural(streak, 'día', 'días')}`;
-    el.calBest.textContent = `${best} ${plural(best, 'día', 'días')}`;
   }
 
   function renderProfile() {
@@ -1452,13 +1463,15 @@
 
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
     window.addEventListener('load', () => {
+      // Si esta carga ya estaba controlada por un Service Worker, un "controllerchange"
+      // más adelante significa que uno nuevo tomó el control (una actualización real).
+      // En la primera instalación no hay controlador todavía, así que de ahí NO debemos
+      // recargar: haríamos que la primera visita siempre se recargue sola a medio pintar.
+      const hadController = !!navigator.serviceWorker.controller;
       navigator.serviceWorker.register('sw.js').catch(() => {});
-      // Si un Service Worker más nuevo toma el control (por ejemplo, tras instalar
-      // esta actualización), recargamos una sola vez para que el teléfono muestre
-      // siempre los archivos más recientes y no se quede con una versión en caché.
       let reloaded = false;
       navigator.serviceWorker.addEventListener('controllerchange', () => {
-        if (reloaded) return;
+        if (reloaded || !hadController) return;
         reloaded = true;
         location.reload();
       });
