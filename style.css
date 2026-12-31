@@ -610,6 +610,9 @@ body {
 .log li .txt span { overflow-wrap: anywhere; }
 .log li .h-exp { margin-left: 0; font-size: .82rem; text-align: right; }
 .log li.empty { display: flex; }
+.tag.study { background: #d9b87c; }
+.tag.nophone { background: #a9b8d9; }
+.tag.medicina { background: #8fae9a; }
 .tag.pack { background: var(--blue); }
 .tag.deco { background: var(--butter, #f7dc8a); }
 .tag.irrigate { background: var(--blue-d); }

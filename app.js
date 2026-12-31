@@ -1,4 +1,4 @@
-/* ===== Semillita de Hábitos v4.0.1 — hotfix: calendario y recarga del Service Worker ===== */
+/* ===== Semillita de Hábitos v4.0.2 — nuevo hábito: Tomar medicina ===== */
 (() => {
   'use strict';
 
@@ -24,7 +24,8 @@
     water:   { label: 'Tomaste un vaso de agua',    coins: 1, legacyExp: 10 },
     sleep:   { label: 'Dormiste temprano',          coins: 3, legacyExp: 30 },
     study:   { label: 'Estudiaste',                 per: 15, unitSingular: 'minuto', unitPlural: 'minutos' },
-    nophone: { label: 'Desconectaste del teléfono', per: 20, unitSingular: 'minuto', unitPlural: 'minutos' }
+    nophone: { label: 'Desconectaste del teléfono', per: 20, unitSingular: 'minuto', unitPlural: 'minutos' },
+    medicina: { label: 'Tomaste tu medicina',       coins: 4 }
   };
 
   const PACKS = {
@@ -317,6 +318,7 @@
     companionUse: $('companionUse'),
     todaySummary: $('todaySummary'), lastTag: $('lastTag'), lastText: $('lastText'), lastMeta: $('lastMeta'), repeatBtn: $('repeatBtn'),
     todayGym: $('todayGym'), todayPages: $('todayPages'), todayWater: $('todayWater'), todaySleep: $('todaySleep'),
+    todayMedicina: $('todayMedicina'),
     todayStudy: $('todayStudy'), todayNophone: $('todayNophone'),
     glasses: $('glasses'), pagesInput: $('pagesInput'), pagesPreview: $('pagesPreview'), pagesHint: $('pagesHint'),
     studyInput: $('studyInput'), studyPreview: $('studyPreview'), studyHint: $('studyHint'),
@@ -389,7 +391,7 @@
 
   function todayStats() {
     const today = dayKey();
-    const s = { gym: 0, sleep: 0, water: 0, pages: 0, study: 0, nophone: 0, coins: 0 };
+    const s = { gym: 0, sleep: 0, water: 0, pages: 0, study: 0, nophone: 0, medicina: 0, coins: 0 };
     for (const e of state.log) {
       if (e.day !== today || !has(HABITS, e.type)) continue;
       if (e.type === 'read') s.pages += e.amount;
@@ -630,6 +632,7 @@
     const t = todayStats();
     el.todayGym.textContent = `Hoy: ${t.gym}`;
     el.todaySleep.textContent = `Hoy: ${t.sleep}`;
+    el.todayMedicina.textContent = `Hoy: ${t.medicina}`;
     el.todayPages.textContent = `Hoy: ${t.pages} págs.`;
     el.todayWater.textContent = `Hoy: ${t.water} ${plural(t.water, 'vaso', 'vasos')}`;
     el.todayStudy.textContent = `Hoy: ${t.study} min`;

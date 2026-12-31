@@ -1,4 +1,4 @@
-const CACHE = 'semillita-v4.0.1';
+const CACHE = 'semillita-v4.0.2';
 const ASSETS = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icon.svg'];
 
 self.addEventListener('install', (e) => {
